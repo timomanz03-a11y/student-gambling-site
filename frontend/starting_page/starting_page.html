@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Gambling Site - Welcome</title>
+  <link rel="stylesheet" href="starting_page.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="background-animation"></div>
+
+  <header>
+    <div class="header-content">
+      <h1 class="site-title">Student Gambling Site</h1>
+      <div class="user-info">
+        <div id="username-display"></div>
+        <div id="points-display"></div>
+        <button id="logout-btn" class="btn-logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Welcome Section for Logged In Users -->
+    <section id="welcome-section" class="welcome-section">
+      <h2>Choose Your Game</h2>
+      <p class="subtitle">Test your luck and win big!</p>
+    </section>
+
+    <!-- Games Grid -->
+    <div class="games-container">
+      <div class="game-card" data-game="roulette">
+        <a href="games/roulette.html" class="game-link">
+          <div class="game-image">
+            <img src="images_starting_page/roulette.png" alt="Roulette" />
+            <div class="game-overlay">
+              <span class="play-icon">▶</span>
+            </div>
+          </div>
+          <h3 class="game-title">Roulette</h3>
+          <p class="game-description">Spin the wheel and win</p>
+        </a>
+      </div>
+
+      <div class="game-card" data-game="blackjack">
+        <a href="games/blackjack.html" class="game-link">
+          <div class="game-image">
+            <img src="images_starting_page/blackjack.png" alt="Blackjack" />
+            <div class="game-overlay">
+              <span class="play-icon">▶</span>
+            </div>
+          </div>
+          <h3 class="game-title">Blackjack</h3>
+          <p class="game-description">Beat the dealer at 21</p>
+        </a>
+      </div>
+
+      <div class="game-card disabled" data-game="poker">
+        <div class="game-link">
+          <div class="game-image">
+            <img src="images_starting_page/poker.png" alt="Poker" />
+            <div class="game-overlay">
+              <span class="coming-soon">Coming Soon</span>
+            </div>
+          </div>
+          <h3 class="game-title">Poker</h3>
+          <p class="game-description">Test your poker face</p>
+        </div>
+      </div>
+
+      <div class="game-card disabled" data-game="baccarat">
+        <div class="game-link">
+          <div class="game-image">
+            <img src="images_starting_page/baccarat.png" alt="Baccarat" />
+            <div class="game-overlay">
+              <span class="coming-soon">Coming Soon</span>
+            </div>
+          </div>
+          <h3 class="game-title">Baccarat</h3>
+          <p class="game-description">The classic casino game</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Authentication Section -->
+    <section id="auth-section" class="auth-section">
+      <div class="auth-container">
+        <div class="auth-tabs">
+          <button class="tab-btn active" data-tab="login">Login</button>
+          <button class="tab-btn" data-tab="register">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-section" class="auth-form active">
+          <h2>Welcome Back!</h2>
+          <p class="form-subtitle">Login to start playing</p>
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="login-username">Username</label>
+              <input
+                type="text"
+                id="login-username"
+                name="username"
+                placeholder="Enter your username"
+                required
+                autocomplete="username"
+              />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password"
+              />
+            </div>
+            <button type="submit" class="btn-submit">Login</button>
+            <div class="form-footer">
+              <p>Don't have an account? <a href="#" class="switch-form" data-target="register">Register here</a></p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Registration Form -->
+        <div id="register-section" class="auth-form">
+          <h2>Join the Fun!</h2>
+          <p class="form-subtitle">Create your account and get 1000 free points</p>
+          <form id="registerForm">
+            <div class="form-group">
+              <label for="register-username">Username</label>
+              <input
+                type="text"
+                id="register-username"
+                name="username"
+                placeholder="Choose a username"
+                required
+                minlength="3"
+                autocomplete="username"
+              />
+            </div>
+            <div class="form-group">
+              <label for="register-email">Email</label>
+              <input
+                type="email"
+                id="register-email"
+                name="email"
+                placeholder="Enter your email"
+                required
+                autocomplete="email"
+              />
+            </div>
+            <div class="form-group">
+              <label for="register-password">Password</label>
+              <input
+                type="password"
+                id="register-password"
+                name="password"
+                placeholder="Create a password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+              />
+            </div>
+            <button type="submit" class="btn-submit">Create Account</button>
+            <div class="form-footer">
+              <p>Already have an account? <a href="#" class="switch-form" data-target="login">Login here</a></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <footer class="footer">
+    <p>&copy; 2024 Student Gambling Site - Play Responsibly</p>
+  </footer>
+
+  <script src="starting_page.js"></script>
+</body>
+</html>

@@ -60,13 +60,23 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",  # Erlaube Anfragen vom Node-Frontend
+    "http://localhost:3000",
+    "http://localhost:5500",  # Live Server (VS Code Extension)
+    "http://127.0.0.1:5500",
+    "http://localhost:8080",
+    "http://127.0.0.1:8000",
+    "http://localhost",
 ]
 
 # Sessions- & CSRF-Konfiguration
 CORS_ALLOW_CREDENTIALS = True  # Erlaube das Senden von Cookies und Authentifizierungsinformationen
 CSRF_TRUSTED_ORIGINS = [
-    "http://localhost:3000",  # Vertrauenswürdige Quelle für CSRF
+    "http://localhost:3000",
+    "http://localhost:5500",  # Live Server (VS Code Extension)
+    "http://127.0.0.1:5500",
+    "http://localhost:8080",
+    "http://127.0.0.1:8000",
+    "http://localhost",
 ]
 
 

@@ -2,119 +2,390 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>Blackjack</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackjack - Student Gambling Site</title>
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background: radial-gradient(circle at center, #006633 0%, #00331a 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at center, #006633 0%, #003820 100%);
       color: white;
       text-align: center;
-      margin: 0;
-      height: 100vh;
-      overflow: hidden;
+      min-height: 100vh;
+      overflow-x: hidden;
       cursor: default;
     }
 
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #1abc9c;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    #back-btn {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #1abc9c, #159d82);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    #back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(26, 188, 156, 0.4);
+    }
+
+    .user-info {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    #username-display {
+      font-size: 16px;
+      color: #1abc9c;
+      font-weight: 600;
+    }
+
+    #points-display {
+      font-size: 16px;
+      color: #f39c12;
+      font-weight: bold;
+      padding: 8px 16px;
+      background: rgba(243, 156, 18, 0.1);
+      border-radius: 20px;
+      border: 2px solid rgba(243, 156, 18, 0.3);
+    }
+
     h1 {
-      font-size: 2.5em;
-      margin-top: 10px;
+      font-size: 3em;
+      margin: 20px 0;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      background: linear-gradient(135deg, #fff, #1abc9c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .game-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
     }
 
     .section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 30px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 25px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .section-title {
+      font-size: 1.8em;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #f39c12;
     }
 
     .score {
-      font-size: 1.3em;
+      font-size: 1.5em;
       font-weight: bold;
-      margin-bottom: 8px;
+      margin-bottom: 15px;
+      color: #1abc9c;
     }
 
     .hand {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
-      margin: 10px;
-      padding: 10px;
-      border-radius: 10px;
-      min-height: 160px;
+      gap: 15px;
+      flex-wrap: wrap;
+      min-height: 180px;
+      padding: 20px;
     }
 
     .card {
-      width: 100px;
-      height: 145px;
+      width: 110px;
+      height: 160px;
       background-size: cover;
-      border-radius: 8px;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.5);
-      transition: transform 0.2s;
+      background-position: center;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
+      transition: all 0.3s ease;
+      animation: cardDeal 0.5s ease;
+    }
+
+    @keyframes cardDeal {
+      from {
+        opacity: 0;
+        transform: translateY(-30px) rotateX(90deg);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg);
+      }
     }
 
     .card:hover {
-      transform: scale(1.05);
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
     }
 
-    .back {
+    .card.back {
       background-image: url("https://deckofcardsapi.com/static/img/back.png");
     }
 
-    button {
-      padding: 10px 20px;
-      margin: 10px;
-      font-size: 16px;
-      cursor: pointer;
-      border: none;
-      border-radius: 8px;
-      background-color: #228B22;
-      color: rgb(255, 255, 255);
-      transition: background 0.3s;
+    .controls {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 30px 0;
     }
 
-    button:hover {
-      background-color: #32CD32;
+    button {
+      padding: 15px 35px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #228B22, #1a6b1a);
+      color: white;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    button:hover:not(:disabled) {
+      background: linear-gradient(135deg, #32CD32, #228B22);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(50, 205, 50, 0.4);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
     }
 
     #result {
-      font-size: 22px;
+      font-size: 26px;
       font-weight: bold;
-      margin-top: 20px;
+      margin: 30px auto;
+      padding: 20px 30px;
+      border-radius: 12px;
+      max-width: 600px;
+      display: none;
+      animation: resultShow 0.5s ease;
     }
 
-    #restartHint {
-      font-size: 16px;
-      margin-top: 10px;
-      opacity: 0.8;
+    @keyframes resultShow {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    #result.show {
+      display: block;
+    }
+
+    #result.win {
+      background: rgba(50, 205, 50, 0.2);
+      color: #90EE90;
+      border: 3px solid #32CD32;
+    }
+
+    #result.lose {
+      background: rgba(205, 50, 50, 0.2);
+      color: #FF6B6B;
+      border: 3px solid #CD3232;
+    }
+
+    #result.draw {
+      background: rgba(255, 215, 0, 0.2);
+      color: #FFD700;
+      border: 3px solid #FFA500;
+    }
+
+    #replayBtn {
       display: none;
+      background: linear-gradient(135deg, #1abc9c, #159d82);
+      font-size: 20px;
+      padding: 18px 40px;
+    }
+
+    #replayBtn.show {
+      display: inline-block;
+    }
+
+    #replayBtn:hover {
+      background: linear-gradient(135deg, #16d9b4, #1abc9c);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(26, 188, 156, 0.5);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 15px 25px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: #b0b0b0;
+      margin-bottom: 5px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: bold;
+      color: #1abc9c;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2em;
+      }
+
+      .card {
+        width: 90px;
+        height: 130px;
+      }
+
+      button {
+        padding: 12px 25px;
+        font-size: 16px;
+      }
+
+      .section {
+        padding: 15px;
+      }
     }
   </style>
 </head>
 <body>
-  <h1>♠ Blackjack ♣</h1>
-
-  <div class="section">
-    <div class="score" id="dealerScore"></div>
-    <div id="dealer" class="hand"></div>
+  <div class="navbar">
+    <button id="back-btn">← Back to Home</button>
+    <div class="user-info">
+      <div id="username-display">Guest</div>
+      <div id="points-display">💰 0 Points</div>
+    </div>
   </div>
 
-  <div class="section">
-    <div class="score" id="playerScore"></div>
-    <div id="player" class="hand"></div>
-  </div>
+  <div class="game-container">
+    <h1>♠ Blackjack ♣</h1>
 
-  <div>
-    <button id="hitBtn">Hit</button>
-    <button id="standBtn">Stand</button>
-  </div>
+    <div class="section">
+      <div class="section-title">Dealer</div>
+      <div class="score" id="dealerScore">Dealer: ???</div>
+      <div id="dealer" class="hand"></div>
+    </div>
 
-  <p id="result"></p>
-  <p id="restartHint">Klicke auf den Hintergrund, um ein neues Spiel zu starten.</p>
+    <div class="section">
+      <div class="section-title">You</div>
+      <div class="score" id="playerScore">Player: 0</div>
+      <div id="player" class="hand"></div>
+    </div>
+
+    <div class="controls">
+      <button id="hitBtn">Hit</button>
+      <button id="standBtn">Stand</button>
+    </div>
+
+    <div id="result"></div>
+
+    <div class="controls">
+      <button id="replayBtn">🔄 Play Again</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-label">Wins</div>
+        <div class="stat-value" id="wins">0</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Losses</div>
+        <div class="stat-value" id="losses" style="color: #e74c3c;">0</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Draws</div>
+        <div class="stat-value" id="draws" style="color: #f39c12;">0</div>
+      </div>
+    </div>
+  </div>
 
   <script>
+    // Back Button
+    document.getElementById("back-btn").addEventListener("click", () => {
+      window.location.href = "../starting_page/starting_page.html";
+    });
+
+    // Session laden
+    async function checkSession() {
+      try {
+        const res = await fetch("http://localhost:8000/api/casino/session/", { credentials: "include" });
+        const data = await res.json();
+        if (data.authenticated) {
+          document.getElementById("username-display").textContent = "👤 " + data.user.username;
+          document.getElementById("points-display").textContent = "💰 " + data.user.points + " Points";
+        }
+      } catch (err) {
+        console.error("Session Error:", err);
+      }
+    }
+
+    checkSession();
+
+    // Game Stats
+    let stats = {
+      wins: 0,
+      losses: 0,
+      draws: 0
+    };
+
+    function updateStats() {
+      document.getElementById("wins").textContent = stats.wins;
+      document.getElementById("losses").textContent = stats.losses;
+      document.getElementById("draws").textContent = stats.draws;
+    }
+
+    // Blackjack Game
     const suits = ["S", "H", "D", "C"];
-    const ranks = ["2","3","4","5","6","7","8","9","10","J","Q","K","A"];
+    const ranks = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
     let deck = [], player = [], dealer = [], gameOver = false;
 
     function createDeck() {
@@ -130,7 +401,7 @@
     function getValue(hand) {
       let total = 0, aces = 0;
       for (let card of hand) {
-        if (["J","Q","K"].includes(card.rank)) total += 10;
+        if (["J", "Q", "K"].includes(card.rank)) total += 10;
         else if (card.rank === "A") { total += 11; aces++; }
         else total += parseInt(card.rank);
       }
@@ -146,8 +417,15 @@
       player = [deck.pop(), deck.pop()];
       dealer = [deck.pop(), deck.pop()];
       gameOver = false;
-      document.getElementById("result").textContent = "";
-      document.getElementById("restartHint").style.display = "none";
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.className = "";
+      resultDiv.textContent = "";
+
+      document.getElementById("replayBtn").classList.remove("show");
+      document.getElementById("hitBtn").disabled = false;
+      document.getElementById("standBtn").disabled = false;
+
       updateDisplay();
     }
 
@@ -182,7 +460,7 @@
         renderHand("dealer", dealer, false);
       }
 
-      playerScore.textContent = `Spieler: ${getValue(player)}`;
+      playerScore.textContent = `Player: ${getValue(player)}`;
       renderHand("player", player);
     }
 
@@ -190,7 +468,8 @@
       if (gameOver) return;
       player.push(deck.pop());
       if (getValue(player) > 21) {
-        document.getElementById("result").textContent = "💥 Bust! Dealer gewinnt!";
+        showResult("💥 Bust! Dealer Wins!", "lose");
+        stats.losses++;
         endGame();
       } else {
         updateDisplay();
@@ -205,33 +484,49 @@
       const pVal = getValue(player);
       const dVal = getValue(dealer);
       let result = "";
-      if (dVal > 21 || pVal > dVal) result = "🎉 Spieler gewinnt!";
-      else if (pVal < dVal) result = "😔 Dealer gewinnt!";
-      else result = "🤝 Unentschieden!";
-      document.getElementById("result").textContent = result;
+      let resultClass = "";
+
+      if (dVal > 21 || pVal > dVal) {
+        result = "🎉 You Win!";
+        resultClass = "win";
+        stats.wins++;
+      } else if (pVal < dVal) {
+        result = "😔 Dealer Wins!";
+        resultClass = "lose";
+        stats.losses++;
+      } else {
+        result = "🤝 Draw!";
+        resultClass = "draw";
+        stats.draws++;
+      }
+
+      showResult(result, resultClass);
       endGame();
+    }
+
+    function showResult(message, className) {
+      const resultDiv = document.getElementById("result");
+      resultDiv.textContent = message;
+      resultDiv.className = className + " show";
     }
 
     function endGame() {
       gameOver = true;
       updateDisplay(true);
-      // Hinweis einblenden
-      const hint = document.getElementById("restartHint");
-      hint.style.display = "block";
+      updateStats();
+      document.getElementById("hitBtn").disabled = true;
+      document.getElementById("standBtn").disabled = true;
+      document.getElementById("replayBtn").classList.add("show");
     }
 
-    // Klick auf Hintergrund startet neues Spiel, wenn vorbei
-    document.body.addEventListener("click", (e) => {
-      if (gameOver && !e.target.closest("button") && !e.target.classList.contains("card")) {
-        startGame();
-      }
+    document.getElementById("replayBtn").addEventListener("click", () => {
+      startGame();
     });
 
-    // Event Listeners
     document.getElementById("hitBtn").addEventListener("click", hit);
     document.getElementById("standBtn").addEventListener("click", stand);
 
-    // Spiel starten
+    // Start game on load
     startGame();
   </script>
 </body>
