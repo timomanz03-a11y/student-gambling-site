@@ -1,7 +1,10 @@
+// Datei-Header: JS-Logik für die Startseite (Authentifizierung, UI, Interaktionen)
 // CSRF-Cookie vom Server anfordern (beim Start)
 fetch("http://localhost:8000/api/casino/session/", { credentials: "include" });
 
-// CSRF-Token aus Cookie holen
+// Funktion: getCookie(name)
+// Liest ein Cookie aus `document.cookie` aus und gibt den Wert des angegebenen
+// Cookie-Namens zurück (z. B. CSRF-Token). Gibt `undefined` zurück, wenn nicht gefunden.
 function getCookie(name) {
   const value = `; ${document.cookie}`;
   const parts = value.split(`; ${name}=`);
@@ -19,7 +22,9 @@ const logoutBtn = document.getElementById("logout-btn");
 const gameCards = document.querySelectorAll(".game-card:not(.disabled)");
 const toast = document.getElementById("toast");
 
-// Toast Notification System
+// Funktion: showToast(message, type = "success")
+// Zeigt eine kurze Benachrichtigung (Toast) am unteren Rand an. `type` steuert
+// die Stil-Klasse (z. B. success/error). Automatisch nach 3s ausblenden.
 function showToast(message, type = "success") {
   toast.textContent = message;
   toast.className = `toast show ${type}`;
@@ -63,7 +68,8 @@ switchFormLinks.forEach(link => {
   });
 });
 
-// Enable/Disable Games
+// Funktion: enableGames()
+// Macht die Spielkarten interaktiv (Pointer-Events anschalten, Opazität zurücksetzen).
 function enableGames() {
   gameCards.forEach(card => {
     card.style.pointerEvents = "all";
@@ -71,6 +77,8 @@ function enableGames() {
   });
 }
 
+// Funktion: disableGames()
+// Deaktiviert die Spielkarten (keine Interaktion möglich) und dimmt sie optisch.
 function disableGames() {
   gameCards.forEach(card => {
     card.style.pointerEvents = "none";
@@ -78,7 +86,11 @@ function disableGames() {
   });
 }
 
-// Update UI based on authentication status
+// Funktion: updateUI(authenticated, userData = null)
+// Aktualisiert die Oberfläche abhängig davon, ob der Benutzer angemeldet ist.
+// - Bei angemeldet: zeigt Benutzername, Punkte und Logout-Button; blendet das
+//   Auth-Formular aus und aktiviert Spielkarten.
+// - Bei abgemeldet: setzt UI zurück, zeigt Auth-Bereich und deaktiviert Spiele.
 function updateUI(authenticated, userData = null) {
   if (authenticated && userData) {
     // Show user info
@@ -111,7 +123,10 @@ function updateUI(authenticated, userData = null) {
   }
 }
 
-// Check Session
+// Funktion: checkSession()
+// Fragt beim Backend die aktuelle Session/Authentifizierung ab und ruft
+// `updateUI` mit den erhaltenen Daten auf. Bei Fehlern wird die UI in den
+// abgemeldeten Zustand versetzt.
 async function checkSession() {
   try {
     const res = await fetch("http://localhost:8000/api/casino/session/", {
@@ -130,10 +145,11 @@ async function checkSession() {
   }
 }
 
-// Initial session check
+// Initialer Aufruf: prüft beim Laden, ob bereits eine Session besteht.
 checkSession();
 
-// Login Form Handler
+// Login-Handler: verarbeitet das Login-Formular, sendet die Daten an das Backend,
+// zeigt Rückmeldungen (Toast) und aktualisiert die Session/UI nach Erfolg.
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -173,7 +189,8 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
   }
 });
 
-// Registration Form Handler
+// Registrierungs-Handler: verarbeitet das Registrierungsformular, sendet die
+// Daten an das Backend, zeigt Erfolg/Fehler als Toast und aktualisiert die UI.
 document.getElementById("registerForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -213,7 +230,7 @@ document.getElementById("registerForm").addEventListener("submit", async (e) => 
   }
 });
 
-// Logout Handler
+// Logout-Handler: sendet eine Logout-Anfrage an das Backend und aktualisiert UI.
 logoutBtn.addEventListener("click", async () => {
   const csrftoken = getCookie('csrftoken');
 
@@ -239,7 +256,7 @@ logoutBtn.addEventListener("click", async () => {
   }
 });
 
-// Add animation to game cards on hover
+// Hover-Animation für Spielkarten: visuelles Feedback beim Überfahren mit der Maus.
 gameCards.forEach(card => {
   card.addEventListener("mouseenter", () => {
     card.style.transform = "translateY(-10px)";
@@ -250,7 +267,7 @@ gameCards.forEach(card => {
   });
 });
 
-// Add loading animation when clicking on game cards
+// Klick auf Spielkarten: zeigt optionalen Ladezustand an bevor navigiert wird.
 gameCards.forEach(card => {
   const link = card.querySelector("a");
   if (link) {
@@ -260,7 +277,7 @@ gameCards.forEach(card => {
   }
 });
 
-// Form input focus effects
+// Formulare: Fokus-Effekte für Eingabefelder (leichtes Zoomen des Containers).
 const formInputs = document.querySelectorAll(".form-group input");
 formInputs.forEach(input => {
   input.addEventListener("focus", () => {
@@ -273,7 +290,7 @@ formInputs.forEach(input => {
   });
 });
 
-// Add keyboard shortcuts
+// Tastaturkürzel: z. B. Escape setzt aktive Formulare zurück.
 document.addEventListener("keydown", (e) => {
   // Escape key closes any modals or resets form
   if (e.key === "Escape") {
@@ -284,7 +301,8 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// Prevent form submission on Enter in non-submit contexts (UX improvement)
+// UX: Verhindert unbeabsichtigtes Absenden per Enter in Eingabefeldern;
+// stattdessen wird der eigentliche Submit-Button ausgelöst.
 document.querySelectorAll(".auth-form input").forEach(input => {
   input.addEventListener("keypress", (e) => {
     if (e.key === "Enter" && e.target.type !== "submit") {
@@ -296,4 +314,5 @@ document.querySelectorAll(".auth-form input").forEach(input => {
   });
 });
 
+// Entwickler-Log: Seite ist initialisiert und bereit.
 console.log("Student Gambling Site - Ready to play!");

@@ -7,9 +7,10 @@
   <link rel="stylesheet" href="starting_page.css" />
 </head>
 <body>
-  <!-- Animated Background -->
+  <!-- Animierter Hintergrund: visuelle, sich langsam bewegende Hintergrund-Animation -->
   <div class="background-animation"></div>
 
+  <!-- Kopfbereich: Seiten-Titel und Benutzerinformationen (Punkte, Logout) -->
   <header>
     <div class="header-content">
       <h1 class="site-title">Student Gambling Site</h1>
@@ -21,19 +22,21 @@
     </div>
   </header>
 
+  <!-- Hauptinhalt: Willkommens- und Spiele-Bereich -->
   <main class="main-content">
-    <!-- Welcome Section for Logged In Users -->
+    <!-- Begrüßungsbereich: sichtbar für angemeldete Benutzer -->
     <section id="welcome-section" class="welcome-section">
       <h2>Choose Your Game</h2>
       <p class="subtitle">Test your luck and win big!</p>
     </section>
 
-    <!-- Games Grid -->
+    <!-- Spiele-Raster: enthält einzelne Spiel-Karten (linkbar oder disabled) -->
     <div class="games-container">
+      <!-- Spielkarte: Roulette (aktiv) -->
       <div class="game-card" data-game="roulette">
-        <a href="games/roulette.html" class="game-link">
+        <a href="../games/roulette.html" class="game-link">
           <div class="game-image">
-            <img src="images_starting_page/roulette.png" alt="Roulette" />
+            <img src="../images_starting_page/roulette.png" alt="Roulette" />
             <div class="game-overlay">
               <span class="play-icon">▶</span>
             </div>
@@ -43,10 +46,11 @@
         </a>
       </div>
 
+      <!-- Spielkarte: Blackjack (aktiv) -->
       <div class="game-card" data-game="blackjack">
-        <a href="games/blackjack.html" class="game-link">
+        <a href="../games/blackjack.html" class="game-link">
           <div class="game-image">
-            <img src="images_starting_page/blackjack.png" alt="Blackjack" />
+            <img src="../images_starting_page/blackjack.png" alt="Blackjack" />
             <div class="game-overlay">
               <span class="play-icon">▶</span>
             </div>
@@ -56,10 +60,11 @@
         </a>
       </div>
 
+      <!-- Spielkarte: Poker (disabled / Coming Soon) -->
       <div class="game-card disabled" data-game="poker">
         <div class="game-link">
           <div class="game-image">
-            <img src="images_starting_page/poker.png" alt="Poker" />
+            <img src="../images_starting_page/poker.png" alt="Poker" />
             <div class="game-overlay">
               <span class="coming-soon">Coming Soon</span>
             </div>
@@ -69,10 +74,11 @@
         </div>
       </div>
 
+      <!-- Spielkarte: Baccarat (disabled / Coming Soon) -->
       <div class="game-card disabled" data-game="baccarat">
         <div class="game-link">
           <div class="game-image">
-            <img src="images_starting_page/baccarat.png" alt="Baccarat" />
+            <img src="../images_starting_page/baccarat.png" alt="Baccarat" />
             <div class="game-overlay">
               <span class="coming-soon">Coming Soon</span>
             </div>
@@ -83,7 +89,7 @@
       </div>
     </div>
 
-    <!-- Authentication Section -->
+    <!-- Authentifizierungsbereich: Login und Registrierung -->
     <section id="auth-section" class="auth-section">
       <div class="auth-container">
         <div class="auth-tabs">
@@ -91,7 +97,7 @@
           <button class="tab-btn" data-tab="register">Register</button>
         </div>
 
-        <!-- Login Form -->
+        <!-- Login-Formular: Eingabe von Benutzername und Passwort -->
         <div id="login-section" class="auth-form active">
           <h2>Welcome Back!</h2>
           <p class="form-subtitle">Login to start playing</p>
@@ -125,7 +131,7 @@
           </form>
         </div>
 
-        <!-- Registration Form -->
+        <!-- Registrierungs-Formular: neues Konto erstellen (1000 Startpunkte) -->
         <div id="register-section" class="auth-form">
           <h2>Join the Fun!</h2>
           <p class="form-subtitle">Create your account and get 1000 free points</p>
@@ -175,13 +181,15 @@
     </section>
   </main>
 
-  <!-- Toast Notification -->
+  <!-- Toast-Benachrichtigung: kleine, temporäre Rückmeldungen (Erfolg/Fehler) -->
   <div id="toast" class="toast"></div>
 
+  <!-- Footer: rechtliche Hinweise / Copyright -->
   <footer class="footer">
     <p>&copy; 2024 Student Gambling Site - Play Responsibly</p>
   </footer>
 
+  <!-- Seite-spezifisches Skript: steuert Authentifizierung, UI-Updates und Interaktionen -->
   <script src="starting_page.js"></script>
 </body>
 </html>
